@@ -145,7 +145,7 @@ bash %{SOURCE10}  --target %{_target_cpu} %{?repo:--repo %{?repo}} --kmodname %{
 %setup -q -c -T -a 0
 
 # For common package
-cp %{module}-%{version}/{COPYRIGHT,LICENSE,NOTICE,README.md} .
+# cp %{module}-%{version}/{COPYRIGHT,LICENSE,NOTICE,README.md} .
 
 for kernel_version in %{?kernel_versions}; do
     %{__mkdir} _kmod_build_${kernel_version%%___*}
@@ -239,6 +239,8 @@ rm -rf ${RPM_BUILD_ROOT}/usr/src/%{module}-*
 %clean
 rm -rf $RPM_BUILD_ROOT
 
+%if 0
 %files common
 %doc README.md
 %license COPYRIGHT LICENSE NOTICE
+%endif
